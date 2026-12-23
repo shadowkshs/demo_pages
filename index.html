@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211722">
+  <title>돌고 돌아, 너에게로 · Orbit Listening Room</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#room">본문으로 이동</a>
+  <div class="dark-shell">
+    <header class="site-header">
+      <div class="header-inner wrap">
+        <a class="brand" href="#room" aria-label="Orbit 감상실">
+          <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <circle cx="22" cy="22" r="15" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="22" cy="22" r="5" fill="currentColor"/>
+            <ellipse cx="22" cy="22" rx="22" ry="8" transform="rotate(-32 22 22)" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <span class="brand-name">ORBIT<span>LISTENING ROOM</span></span>
+        </a>
+        <nav aria-label="주요 메뉴">
+          <a href="#room">감상실</a>
+          <a href="#waveform">소리의 흐름 <span aria-hidden="true">↘</span></a>
+        </nav>
+      </div>
+    </header>
+    <main id="room" class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> TRACK LISTENING ROOM</p>
+        <h1>돌고 돌아,<br><span>너에게로</span></h1>
+        <p class="intro">재생을 누르고, 소리의 궤도를 따라가 보세요.</p>
+        <div class="player" aria-label="오디오 플레이어">
+          <button class="play-button" id="play" type="button" aria-label="재생">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-icon" d="M8 5.5 19 12 8 18.5Z"/></svg>
+          </button>
+          <div class="player-body">
+            <div class="player-meta"><span id="play-label">트랙 재생</span><span class="time"><span id="elapsed">0:00</span> <span class="time-divider">/</span> <span id="duration">3:00</span></span></div>
+            <input id="seek" class="seek" type="range" min="0" max="180" step="0.1" value="0" aria-label="재생 위치">
+          </div>
+        </div>
+        <p id="audio-error" class="error" role="status" hidden>오디오를 재생할 수 없습니다. 파일을 확인해 주세요.</p>
+        <audio id="audio" controls preload="metadata" src="assets/audio/track.mp3"></audio>
+      </div>
+      <figure class="artwork">
+        <div class="art-halo"></div>
+        <img src="assets/images/orbit-record.svg" alt="산호색 궤도가 감긴 음반 일러스트" width="640" height="600">
+        <figcaption><span class="caption-line"></span> ORBIT RECORD STUDY <span class="caption-line"></span></figcaption>
+      </figure>
+    </main>
+  </div>
+  <section id="waveform" class="wave-section" aria-labelledby="wave-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">WAVEFORM</p>
+          <h2 id="wave-title">소리의 흐름</h2>
+        </div>
+        <p class="wave-note">파형을 선택해 원하는 지점으로 이동하세요.</p>
+      </div>
+      <div class="wave-panel">
+        <div class="wave-display">
+          <svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M3.0 36.0V84.0 M10.5 31.9V88.1 M18.0 30.1V89.9 M25.5 28.2V91.8 M33.0 25.6V94.4 M40.5 23.9V96.1 M48.0 21.3V98.7 M55.5 21.9V98.1 M63.0 22.4V97.6 M70.5 18.8V101.2 M78.0 20.8V99.2 M85.5 22.1V97.9 M93.0 24.5V95.5 M100.5 26.6V93.4 M108.0 24.0V96.0 M115.5 21.3V98.7 M123.0 21.7V98.3 M130.5 24.5V95.5 M138.0 22.4V97.6 M145.5 21.6V98.4 M153.0 22.2V97.8 M160.5 21.5V98.5 M168.0 22.9V97.1 M175.5 23.8V96.2 M183.0 21.2V98.8 M190.5 17.8V102.2 M198.0 20.8V99.2 M205.5 20.3V99.7 M213.0 20.2V99.8 M220.5 22.7V97.3 M228.0 19.3V100.7 M235.5 19.9V100.1 M243.0 20.8V99.2 M250.5 21.2V98.8 M258.0 19.8V100.2 M265.5 15.8V104.2 M273.0 15.7V104.3 M280.5 13.6V106.4 M288.0 21.8V98.2 M295.5 17.4V102.6 M303.0 17.0V103.0 M310.5 18.3V101.7 M318.0 18.6V101.4 M325.5 17.6V102.4 M333.0 18.0V102.0 M340.5 17.2V102.8 M348.0 18.1V101.9 M355.5 17.8V102.2 M363.0 16.1V103.9 M370.5 16.7V103.3 M378.0 17.8V102.2 M385.5 15.8V104.2 M393.0 17.5V102.5 M400.5 17.3V102.7 M408.0 16.3V103.7 M415.5 15.7V104.3 M423.0 15.6V104.4 M430.5 15.9V104.1 M438.0 16.4V103.6 M445.5 16.2V103.8 M453.0 15.4V104.6 M460.5 14.5V105.5 M468.0 14.7V105.3 M475.5 18.6V101.4 M483.0 27.3V92.7 M490.5 27.1V92.9 M498.0 20.5V99.5 M505.5 25.8V94.2 M513.0 21.3V98.7 M520.5 22.0V98.0 M528.0 24.3V95.7 M535.5 24.2V95.8 M543.0 22.9V97.1 M550.5 24.0V96.0 M558.0 17.6V102.4 M565.5 18.6V101.4 M573.0 19.9V100.1 M580.5 20.9V99.1 M588.0 18.6V101.4 M595.5 18.9V101.1 M603.0 20.6V99.4 M610.5 17.7V102.3 M618.0 18.9V101.1 M625.5 18.0V102.0 M633.0 14.8V105.2 M640.5 15.1V104.9 M648.0 12.1V107.9 M655.5 12.8V107.2 M663.0 14.2V105.8 M670.5 15.3V104.7 M678.0 15.9V104.1 M685.5 16.9V103.1 M693.0 16.6V103.4 M700.5 15.6V104.4 M708.0 16.1V103.9 M715.5 16.0V104.0 M723.0 16.9V103.1 M730.5 17.3V102.7 M738.0 15.2V104.8 M745.5 15.7V104.3 M753.0 16.4V103.6 M760.5 16.3V103.7 M768.0 16.9V103.1 M775.5 16.8V103.2 M783.0 18.1V101.9 M790.5 18.0V102.0 M798.0 17.9V102.1 M805.5 16.9V103.1 M813.0 18.0V102.0 M820.5 19.0V101.0 M828.0 19.5V100.5 M835.5 17.3V102.7 M843.0 20.0V100.0 M850.5 22.4V97.6 M858.0 19.2V100.8 M865.5 17.9V102.1 M873.0 19.3V100.7 M880.5 15.0V105.0 M888.0 11.5V108.5 M895.5 11.8V108.2 M903.0 12.9V107.1 M910.5 19.4V100.6 M918.0 17.8V102.2 M925.5 19.7V100.3 M933.0 25.3V94.7 M940.5 16.7V103.3 M948.0 13.4V106.6 M955.5 14.1V105.9 M963.0 12.7V107.3 M970.5 12.1V107.9 M978.0 12.8V107.2 M985.5 12.7V107.3 M993.0 12.4V107.6 M1000.5 14.6V105.4 M1008.0 12.1V107.9 M1015.5 11.9V108.1 M1023.0 12.7V107.3 M1030.5 11.3V108.7 M1038.0 11.1V108.9 M1045.5 12.8V107.2 M1053.0 12.5V107.5 M1060.5 11.5V108.5 M1068.0 11.8V108.2 M1075.5 12.8V107.2 M1083.0 11.9V108.1 M1090.5 14.3V105.7 M1098.0 14.0V106.0 M1105.5 13.5V106.5 M1113.0 14.3V105.7 M1120.5 13.5V106.5 M1128.0 13.8V106.2 M1135.5 11.7V108.3 M1143.0 11.9V108.1 M1150.5 10.6V109.4 M1158.0 11.2V108.8 M1165.5 10.0V110.0 M1173.0 11.3V108.7 M1180.5 21.4V98.6 M1188.0 15.9V104.1 M1195.5 31.2V88.8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+          <div class="wave-progress" aria-hidden="true"><svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M3.0 36.0V84.0 M10.5 31.9V88.1 M18.0 30.1V89.9 M25.5 28.2V91.8 M33.0 25.6V94.4 M40.5 23.9V96.1 M48.0 21.3V98.7 M55.5 21.9V98.1 M63.0 22.4V97.6 M70.5 18.8V101.2 M78.0 20.8V99.2 M85.5 22.1V97.9 M93.0 24.5V95.5 M100.5 26.6V93.4 M108.0 24.0V96.0 M115.5 21.3V98.7 M123.0 21.7V98.3 M130.5 24.5V95.5 M138.0 22.4V97.6 M145.5 21.6V98.4 M153.0 22.2V97.8 M160.5 21.5V98.5 M168.0 22.9V97.1 M175.5 23.8V96.2 M183.0 21.2V98.8 M190.5 17.8V102.2 M198.0 20.8V99.2 M205.5 20.3V99.7 M213.0 20.2V99.8 M220.5 22.7V97.3 M228.0 19.3V100.7 M235.5 19.9V100.1 M243.0 20.8V99.2 M250.5 21.2V98.8 M258.0 19.8V100.2 M265.5 15.8V104.2 M273.0 15.7V104.3 M280.5 13.6V106.4 M288.0 21.8V98.2 M295.5 17.4V102.6 M303.0 17.0V103.0 M310.5 18.3V101.7 M318.0 18.6V101.4 M325.5 17.6V102.4 M333.0 18.0V102.0 M340.5 17.2V102.8 M348.0 18.1V101.9 M355.5 17.8V102.2 M363.0 16.1V103.9 M370.5 16.7V103.3 M378.0 17.8V102.2 M385.5 15.8V104.2 M393.0 17.5V102.5 M400.5 17.3V102.7 M408.0 16.3V103.7 M415.5 15.7V104.3 M423.0 15.6V104.4 M430.5 15.9V104.1 M438.0 16.4V103.6 M445.5 16.2V103.8 M453.0 15.4V104.6 M460.5 14.5V105.5 M468.0 14.7V105.3 M475.5 18.6V101.4 M483.0 27.3V92.7 M490.5 27.1V92.9 M498.0 20.5V99.5 M505.5 25.8V94.2 M513.0 21.3V98.7 M520.5 22.0V98.0 M528.0 24.3V95.7 M535.5 24.2V95.8 M543.0 22.9V97.1 M550.5 24.0V96.0 M558.0 17.6V102.4 M565.5 18.6V101.4 M573.0 19.9V100.1 M580.5 20.9V99.1 M588.0 18.6V101.4 M595.5 18.9V101.1 M603.0 20.6V99.4 M610.5 17.7V102.3 M618.0 18.9V101.1 M625.5 18.0V102.0 M633.0 14.8V105.2 M640.5 15.1V104.9 M648.0 12.1V107.9 M655.5 12.8V107.2 M663.0 14.2V105.8 M670.5 15.3V104.7 M678.0 15.9V104.1 M685.5 16.9V103.1 M693.0 16.6V103.4 M700.5 15.6V104.4 M708.0 16.1V103.9 M715.5 16.0V104.0 M723.0 16.9V103.1 M730.5 17.3V102.7 M738.0 15.2V104.8 M745.5 15.7V104.3 M753.0 16.4V103.6 M760.5 16.3V103.7 M768.0 16.9V103.1 M775.5 16.8V103.2 M783.0 18.1V101.9 M790.5 18.0V102.0 M798.0 17.9V102.1 M805.5 16.9V103.1 M813.0 18.0V102.0 M820.5 19.0V101.0 M828.0 19.5V100.5 M835.5 17.3V102.7 M843.0 20.0V100.0 M850.5 22.4V97.6 M858.0 19.2V100.8 M865.5 17.9V102.1 M873.0 19.3V100.7 M880.5 15.0V105.0 M888.0 11.5V108.5 M895.5 11.8V108.2 M903.0 12.9V107.1 M910.5 19.4V100.6 M918.0 17.8V102.2 M925.5 19.7V100.3 M933.0 25.3V94.7 M940.5 16.7V103.3 M948.0 13.4V106.6 M955.5 14.1V105.9 M963.0 12.7V107.3 M970.5 12.1V107.9 M978.0 12.8V107.2 M985.5 12.7V107.3 M993.0 12.4V107.6 M1000.5 14.6V105.4 M1008.0 12.1V107.9 M1015.5 11.9V108.1 M1023.0 12.7V107.3 M1030.5 11.3V108.7 M1038.0 11.1V108.9 M1045.5 12.8V107.2 M1053.0 12.5V107.5 M1060.5 11.5V108.5 M1068.0 11.8V108.2 M1075.5 12.8V107.2 M1083.0 11.9V108.1 M1090.5 14.3V105.7 M1098.0 14.0V106.0 M1105.5 13.5V106.5 M1113.0 14.3V105.7 M1120.5 13.5V106.5 M1128.0 13.8V106.2 M1135.5 11.7V108.3 M1143.0 11.9V108.1 M1150.5 10.6V109.4 M1158.0 11.2V108.8 M1165.5 10.0V110.0 M1173.0 11.3V108.7 M1180.5 21.4V98.6 M1188.0 15.9V104.1 M1195.5 31.2V88.8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+          <span class="wave-cursor" aria-hidden="true"></span>
+          <input id="wave-seek" type="range" min="0" max="180" step="0.1" value="0" aria-label="파형에서 재생 위치 이동">
+        </div>
+        <div class="ticks" aria-hidden="true"><span>0:00</span><span>0:45</span><span>1:30</span><span>2:15</span><span>3:00</span></div>
+      </div>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="wrap footer-inner"><span>ORBIT <span class="footer-muted">/ LISTENING ROOM</span></span><a href="#room">위로 이동 ↑</a></div>
+  </footer>
+</body>
+</html>
